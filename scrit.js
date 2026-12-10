@@ -76,10 +76,21 @@ startButton.addEventListener("click", startQuiz);
 restartButton.addEventListener("click", restartQuiz);
 
 function startQuiz() {
-  console.log("Quiz started");
-  startScreen.style.display = "none";
-  quizScreen.style.display = "block";
+  // reset vars
+  currentQuestionIndex = 0;
+  score = 0;
+  ScoreSpan.textContent = score;
+
+  startScreen.classList.remove("active");
+  quizScreen.classList.add("active");
+  showQuestion();
+}
+function showQuestion() {
+  // reset state
+  answersDisabled = false;
+
+  const currentQuestion = quizQuestions[currentQuestionIndex];
 }
 function restartQuiz() {
-  console.log("Quiz started");
+  console.log("Quiz re-started");
 }
