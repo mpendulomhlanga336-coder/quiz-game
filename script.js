@@ -1,19 +1,19 @@
 //DOM elements
+console.log("script loaded");
 const startScreen = document.getElementById("start-screen");
 const quizScreen = document.getElementById("quiz-screen");
 const resultsScreen = document.getElementById("results-screen");
 const startButton = document.getElementById("start-btn");
 const questionText = document.getElementById("question-text");
-const answersContainer = document.getElementById("answers-container");
-const currQuestionSpan = document.getElementById("current-question");
+const answersContainer = document.getElementById("answer-container");
+const currentQuestionSpan = document.getElementById("current-question");
 const totalQuestionsSpan = document.getElementById("total-questions");
 const ScoreSpan = document.getElementById("score");
 const maxScoreSpan = document.getElementById("max-score");
 const resultsMessage = document.getElementById("results-message");
 const finalScoreSpan = document.getElementById("final-score");
-const resultsInfo = document.getElementById("results-info");
 const restartButton = document.getElementById("restart-btn");
-const progressBar = document.getElementById("progress-bar");
+const progressBar = document.getElementById("progress");
 
 // Quiz questions
 const quizQuestions = [
@@ -90,7 +90,74 @@ function showQuestion() {
   answersDisabled = false;
 
   const currentQuestion = quizQuestions[currentQuestionIndex];
+  currentQuestionSpan.textContent = currentQuestionIndex + 1;
+
+  const progressPercent = (currentQuestionIndex / quizQuestions.length) * 100;
+  progressBar.style.width = progressPercent + "%";
+
+  questionText.textContent = currentQuestion.question;
+
+  //explain the answers
+  answersContainer.innerHTML = "";
+  currentQuestion.answers.forEach((answer) => {
+    const answerButton = document.createElement("button");
+    answerButton.textContent = answer.text;
+    answerButton.classList.add("answer-btn");
+    answerButton.addEventListener("click", selectAnswer);
+    answersContainer.appendChild(answerButton);
+
+    // what is a dataset? A dataset is a collection of data that can be used for analysis or research. In this context, the dataset is being used to store the correct answer for each question in the quiz. The correct answer is stored as a data attribute on the answer button, which can be accessed later when the user selects an answer. This allows the quiz to determine if the user's selection is correct or incorrect.
+    answerButton.dataset.correct = answer.correct;
+  });
 }
+function selectAnswer(event) {
+  // optimization check
+  if (answersDisabled) return;
+
+  answersDisabled = true;
+  const selectedButton = event.currentTarget;
+  const isCorrect = selectedButton.dataset.correct === "true";
+
+  Array.from(answersContainer.children).forEach((button) => {
+    if (button.dataset.correct === "true") {
+      button.classList.add("correct");
+    } else if (button === selectedButton) {
+      button.classList.add("incorrect");
+    }
+  });
+
+  if (isCorrect) {
+    score++;
+    ScoreSpan.textContent = score;
+  }
+
+  setTimeout(() => {
+    currentQuestionIndex++;
+    // check if there are more questions to show, if not show results
+    if (currentQuestionIndex < quizQuestions.length) {
+      showQuestion();
+    } else {
+      showResults();
+    }
+  }, 1000);
+}
+
+function showResults() {
+  quizScreen.classList.remove("active");
+  resultsScreen.classList.add("active");
+
+  finalScoreSpan.textContent = score;
+  const percentage = (score / quizQuestions.length) * 100;
+  if (percentage >= 80) {
+    resultsMessage.textContent = "Excellent work!";
+  } else if (percentage >= 50) {
+    resultsMessage.textContent = "Good job!";
+  } else {
+    resultsMessage.textContent = "Better luck next time!";
+  }
+}
+
 function restartQuiz() {
-  console.log("Quiz re-started");
+  resultsScreen.classList.remove("active");
+  startQuiz();
 }
