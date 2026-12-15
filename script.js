@@ -62,6 +62,42 @@ const quizQuestions = [
       { text: "Ag", correct: false },
     ],
   },
+  {
+    question: "Which country is known as the Land of the Rising Sun?",
+    answers: [
+      { text: "China", correct: false },
+      { text: "Japan", correct: true },
+      { text: "Thailand", correct: false },
+      { text: "South Korea", correct: false },
+    ],
+  },
+  {
+    question: "What is the largest mammal in the world?",
+    answers: [
+      { text: "Elephant", correct: false },
+      { text: "Blue Whale", correct: true },
+      { text: "Giraffe", correct: false },
+      { text: "Hippopotamus", correct: false },
+    ],
+  },
+  {
+    question: "Which element has the atomic number 1?",
+    answers: [
+      { text: "Oxygen", correct: false },
+      { text: "hydrogen", correct: true },
+      { text: "boron", correct: false },
+      { text: "carbon", correct: false },
+    ],
+  },
+  {
+    question: "What is the smallest planet in our solar system?",
+    answers: [
+      { text: "Mercury", correct: true },
+      { text: "Mars", correct: false },
+      { text: "Venus", correct: false },
+      { text: "Earth", correct: false },
+    ],
+  },
 ];
 // Quiz state vars
 let currentQuestionIndex = 0;
